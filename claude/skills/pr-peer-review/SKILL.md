@@ -184,6 +184,10 @@ Agent(
            Return your APPROVED / APPROVED WITH CONDITIONS / BLOCKED verdict plus the itemized
            findings list (severity, file:line, description).
 
+           Read the PR description first (`gh pr view <number> --json body`). When it cites a
+           source for a claim (a file outside the repo, a one-off run, a stated merge order),
+           check that source before reporting the claim as unsupported.
+
            Use `git -C <$WT> …` for all git reads (do not `cd` then run a bare compound command —
            that can miss the permission allowlist). If any Bash call is denied, do NOT try to spawn
            a further sub-agent to work around it (you'll stall) — return what you have plus a one-line
