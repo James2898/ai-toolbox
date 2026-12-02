@@ -31,7 +31,16 @@ The filename is keyed on **both** an ID and a title slug so it can be found eith
 
 Final filename example: `<docs-dir>/PBI-042-add-csv-export-to-dashboard.md` (`docs.pbi_dir` from the project profile, default `pbi-docs/`).
 
-**Collision check:** if `<docs-dir>/<PBI-ID>-*.md` already exists, surface it to the user and ask whether to overwrite, version (`-v2`), or abort. Never silently clobber an existing PBI hardcopy.
+**Collision check:** if `<docs-dir>/<PBI-ID>-*.md` already exists, surface it and ask whether to refresh the analysis (keep the verbatim section and rewrite only the header and the Analysis; offer this first when the pasted text matches the saved verbatim section), overwrite, version (`-v2`), or abort. On refresh, edit only the header and the Analysis so the verbatim block is never retyped. Never silently clobber an existing PBI hardcopy.
+
+### Step 1b — Look for later refinement
+
+A pasted PBI can be older than the work done on it. Before writing the analysis, search for refinement artifacts keyed by the PBI ID, the slug words, and any tracker key that appears in them:
+- spec or backlog folders in the repo (`git grep -l <ID>` across docs);
+- remote branches and open PRs whose name or title carries the ID (`git branch -r --list '*<ID>*'`, `gh pr list --search <ID> --state all`);
+- requirements, design or decision records on those branches (`git show "<branch>:<path>"`).
+
+If any exist, add a **Superseded by refinement** table at the top of the Analysis (topic, PBI text, current decision, source) and write the acceptance criteria against the current decisions, marking the changed ones. If the artifacts use a different ticket key than the pasted header, ask which key the filename should carry.
 
 ---
 
